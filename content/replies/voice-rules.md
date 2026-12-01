@@ -278,6 +278,7 @@ journal. Distinct from the blog voice in `content/voice-feedback-log.md`.
   vague line like "grab some on your way in" — guests want an
   actionable answer, not filler (confirmed from a sent-vs-draft
   correction).
+- On a longer pre-arrival rundown, Will may offer one practical local shortcut framed as "Our pro tip is..." (e.g. get settled in, then place a grocery delivery order so you can enjoy the evening). One tip, plain and friendly, placed before the close (confirmed from a sent reply).
 - "I appreciate the heads up" is a natural line when a guest gives
   advance notice of something (an extra guest joining, a change of
   plan). Approve/accommodate warmly first, then use this as a light
