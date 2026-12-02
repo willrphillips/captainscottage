@@ -66,8 +66,8 @@
     },
     "pinterest-research": {
       "status": "idle",
-      "lastRun": "2026-11-01",
-      "note": "Full pass: specs verified; timing and accounts evidence gaps stated, nothing recommended"
+      "lastRun": "2026-12-02",
+      "note": "Full pass: specs unchanged; timing still contradictory (one new method-disclosed study leans afternoon), accounts gap persists, nothing recommended"
     },
     "pin-writer": {
       "status": "idle",

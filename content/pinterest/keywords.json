@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-02",
   "note": "Keyword bank for Pinterest. `variants` are what the pin-writer A/B tests: one pin per variant, each with its own utm_content, so outbound clicks tell us which phrasing wins. Status moves untested -> testing -> winner|retired. Never delete a retired term; move it to `retired` so we do not re-test a settled question. Board names must match the live Pinterest boards exactly.",
   "rules": [
     "Never use 'Hull Creek' as a keyword or in a pin title. Locked in CLAUDE.md, and nobody searches it.",
@@ -165,5 +165,5 @@
     }
   },
   "retired": [],
-  "reviewNote": "2026-11-01: re-read, no term changed. No outbound-click data exists yet in content/metrics/, so every status stays untested. Pinterest keyword-volume tools were not reachable, so the board sourceNotes remain reasoning rather than measured volume."
+  "reviewNote": "2026-12-02: re-read, no term changed; keyword-volume tools and Pinterest search still unreachable, so board sourceNotes remain reasoning. Seasonal note: winter (sauna, hot tub, slow weekend) and spring shoulder-season variants are the live lead items now; crabbing and fall-rockfish terms are out of season until March onward. Prior note follows. 2026-11-01: re-read, no term changed. No outbound-click data exists yet in content/metrics/, so every status stays untested. Pinterest keyword-volume tools were not reachable, so the board sourceNotes remain reasoning rather than measured volume."
 }
