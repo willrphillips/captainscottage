@@ -1,6 +1,6 @@
 name: Guest-reply watcher
 
-# Every ~10 min: read NEW Airbnb guest messages from Gmail (read-only), draft a
+# On every guest email (instant) plus a 30-minute backup: read NEW Airbnb guest messages from Gmail (read-only), draft a
 # reply with Claude (subscription OAuth token — no API billing), and post it to
 # Will's Discord with a prefilled compose link. Will taps → Gmail compose →
 # Send → relays to the guest. Nothing is ever sent automatically.
@@ -12,15 +12,16 @@ name: Guest-reply watcher
 #      Email Worker fires this the instant a guest email auto-forwarded from
 #      Gmail lands, so Discord pings arrive in seconds. See
 #      scripts/EMAIL_TRIGGER_SETUP.md + cloudflare/guest-email-trigger/.
-#   2. schedule (*/10) — a safety net only. GitHub throttles scheduled cron
-#      hard (observed: every few HOURS, not 10 min), so it must NOT be the
-#      primary path — it just catches anything a dropped webhook missed.
+#   2. schedule (every 30 min) — the backup only. Will, 2026-12-08: "the backup
+#      for the guest replies can be every 30 minutes or something." It catches
+#      anything a dropped webhook missed. GitHub delays scheduled runs (the old
+#      */10 actually fired every few hours), so it is never the primary path.
 
 on:
   repository_dispatch:
     types: [guest-email]
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
     inputs:
       test_mode:

@@ -11,10 +11,10 @@ compatibility_date = "2026-06-22"
 GH_OWNER = "willrphillips"
 GH_REPO = "captainscottage"
 GH_EVENT_TYPE = "guest-email"
-# Temporarily ON so Gmail's forwarding-confirmation email reaches your inbox
-# during setup (the Worker forwards every message here before the airbnb check).
-# Once the Gmail forward is confirmed and the filter is live, COMMENT THIS OUT
-# and redeploy — otherwise every guest email gets copied to your inbox as noise.
+# ON by decision (2026-12-08). It was added for Gmail's forwarding-confirmation
+# email during setup. It does not duplicate guest mail: Gmail drops the copy it
+# gets back (same Message-ID), so Will sees Airbnb's email once. Will's rule:
+# turn it off only if duplicates appear. See scripts/EMAIL_TRIGGER_SETUP.md.
 FORWARD_TO = "willrphillips@gmail.com"
 
 # GH_DISPATCH_TOKEN is a SECRET — never put it here. Set it with:

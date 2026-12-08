@@ -1,31 +1,32 @@
 # Real-time guest-reply trigger (Gmail forward → Cloudflare → GitHub)
 
-> **STATUS — wiring complete, awaiting live test (updated 2026-07-01).**
-> **Done:** §1–§4 are all wired. GitHub PAT created + Worker deployed with
-> `GH_DISPATCH_TOKEN` set. DNS moved Namecheap → Cloudflare — nameservers are now
-> Cloudflare (`alec`/`indie.ns.cloudflare.com`) and MX is Cloudflare Email Routing
-> (`route1/2/3.mx.cloudflare.net`). The Email Routing rule (`guest-watch@` → the
-> Worker), the Gmail forwarding-address confirmation, and the Gmail filter
-> (`from:express@airbnb.com` → forward to `guest-watch@`) are all confirmed by Will.
-> **Code fix (2026-07-01):** the Worker previously trusted only the SMTP envelope
-> sender — but Gmail rewrites that to a gmail.com address when it forwards, so
-> forwarded Airbnb mail was seen as non-Airbnb and silently dropped. `src/index.mjs`
-> now also checks the original `From:`/`Reply-To:` headers (which survive the
-> forward). `FORWARD_TO` is temporarily ON in `wrangler.toml` so Gmail's
-> confirmation email reached the inbox during setup.
-> **Remaining — 2 steps:**
->   1. **Live end-to-end test.** A real `express@airbnb.com` guest email must
->      produce a `repository_dispatch` run. Watch `npx wrangler tail` for
->      `dispatched guest-email`; confirm a watcher run triggered by
->      `repository_dispatch` + a Discord ping. **Zero dispatch runs have fired yet**
->      — the `*/10` cron is still the only live delivery path until this passes.
->   2. **Turn `FORWARD_TO` off** — comment it out in `wrangler.toml` and
->      `npx wrangler deploy`, or every guest email keeps getting duplicated to the
->      inbox. Do this only after step 1 passes.
-> Tracked in `SCOPE_OF_WORK.md` log entry 2026-07-01.
+> **STATUS: live and working (updated 2026-12-08).**
+> The push path is the primary path. A guest email reaches Gmail, the Gmail
+> filter forwards it to `guest-watch@captainscottageva.com`, Cloudflare Email
+> Routing hands it to the `guest-email-trigger` Worker, and the Worker fires
+> `repository_dispatch` (type `guest-email`). 57 watcher runs have started that
+> way, the latest 2026-12-05 16:03 UTC, 11 seconds after Airbnb's email landed
+> (16:02:56 UTC). Checked 2026-12-08 with `gh run list -w guest-reply-watch.yml`.
+>
+> **Backup timer: every 30 minutes** (`*/30` in `guest-reply-watch.yml`, Will
+> 2026-12-08). It was `*/10`; GitHub delays scheduled runs, so either way it is
+> only the net for a dropped webhook.
+>
+> **`FORWARD_TO` stays on, on purpose (2026-12-08).** The deployed Worker
+> (version `0bf3c588`, checked with `npx wrangler versions view`) forwards each
+> message back to `willrphillips@gmail.com`. That does **not** create a second
+> copy: Gmail drops the returning message because it carries the same
+> Message-ID, so Will sees Airbnb's own email once (checked on the 12-02, 12-04
+> and 12-05 messages in one guest thread: one copy each). Will's rule: stop the
+> copies only if they are duplicates, keep Airbnb's own emails. If a second copy
+> ever shows up, comment `FORWARD_TO` out of `wrangler.toml` and run
+> `npx wrangler deploy` from `cloudflare/guest-email-trigger/`.
+>
+> The old "awaiting live test / zero dispatch runs" note that stood here was
+> from 2026-07-01 and has been wrong since the first dispatch run.
 
 **Why this exists.** The watcher (`.github/workflows/guest-reply-watch.yml`)
-used to rely only on a `*/10` cron. GitHub throttles scheduled cron hard — in
+used to rely only on a `*/10` cron (now a `*/30` backup). GitHub throttles scheduled cron hard — in
 practice it ran every **3–5 hours**, not every 10 minutes — so guest messages
 sat undelivered to Discord for hours (e.g. a 20:31 message with the last run at
 19:50, nothing since).
@@ -42,7 +43,7 @@ Guest message →
             drafts reply → Discord
 ```
 
-The cron stays as a **safety net** (catches anything a dropped webhook missed).
+The 30-minute timer stays as a **safety net** (catches anything a dropped webhook missed).
 The Worker is *only* a trigger — it never reads the body or drafts; the watcher
 still does everything from Gmail exactly as before.
 
@@ -70,8 +71,8 @@ npx wrangler secret put GH_DISPATCH_TOKEN   # paste the PAT from step 1
 ```
 
 `wrangler.toml` already carries the non-secret vars (`GH_OWNER`, `GH_REPO`,
-`GH_EVENT_TYPE`). Optionally uncomment `FORWARD_TO` to keep a copy of forwarded
-mail in a real inbox.
+`GH_EVENT_TYPE`, `FORWARD_TO`). See the status block above for why `FORWARD_TO`
+is on.
 
 ## 3. Route an address to the Worker (Cloudflare Email Routing)
 
@@ -124,4 +125,4 @@ Once the address is verified:
 - The PAT lives only as the Worker secret `GH_DISPATCH_TOKEN`. Rotate with
   `npx wrangler secret put GH_DISPATCH_TOKEN`.
 - To pause the push path: disable the Gmail filter (stops at the source) or the
-  Cloudflare routing rule. The `*/10` cron still runs as a fallback.
+  Cloudflare routing rule. The 30-minute timer still runs as a fallback.

@@ -1,0 +1,120 @@
+name: Approve draft (Will's check mark)
+
+# Will, 2026-12-08: a check mark from him on a blog draft card in #blog-drafts
+# is his OK to publish. Edwin (atlas) watches that channel for Will's reaction
+# and fires this workflow with the post's slug (workflow_dispatch API). Will can
+# also run it by hand from the Actions tab.
+#
+# Same result as CAPCOM's Approve button: approvedAt is written; a post that is
+# due publishes now, a future-dated one waits for its date. Publishing goes
+# through auto-publish.mjs, so the season guard still applies.
+#
+# Run on any branch other than main for a dry rehearsal: the approve and flip
+# are committed to that branch and the live site is NOT redeployed.
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Post slug (file name in src/content/blog without .mdx)"
+        type: string
+        required: true
+      approved_by:
+        description: "Who approved (goes in the commit message)"
+        type: string
+        default: "Will (Discord check mark)"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: auto-publish
+  cancel-in-progress: false
+
+jobs:
+  approve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Write approval
+        id: approve
+        env:
+          SLUG: ${{ inputs.slug }}
+          BY: ${{ inputs.approved_by }}
+        run: node .github/scripts/approve-draft.mjs "$SLUG" "$BY"
+
+      - name: Publish if due (same gate as the cron)
+        id: flip
+        run: node .github/scripts/auto-publish.mjs
+
+      - name: Commit + push
+        id: result
+        env:
+          SLUG: ${{ steps.approve.outputs.slug }}
+          AT: ${{ steps.approve.outputs.publishedAt }}
+          DUE: ${{ steps.approve.outputs.due }}
+          BY: ${{ inputs.approved_by }}
+          FLIPPED: ${{ steps.flip.outputs.slugs }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/blog/
+          if [[ " $FLIPPED " == *" $SLUG "* ]]; then
+            STATE="published"; MSG="Approve and publish post: $SLUG (via Discord check mark, $BY)"
+          elif [[ "$DUE" == "true" ]]; then
+            STATE="held"; MSG="Approve post: $SLUG (via Discord check mark, $BY; due but HELD by the season guard)"
+          else
+            STATE="queued"; MSG="Approve post: $SLUG (via Discord check mark, $BY; queued for $AT)"
+          fi
+          OTHERS=$(printf '%s' " $FLIPPED " | sed "s/ $SLUG / /" | xargs)
+          [[ -n "$OTHERS" ]] && MSG="$MSG; also published as due: $OTHERS"
+          git commit -m "$MSG"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+          echo "state=$STATE" >> "$GITHUB_OUTPUT"
+
+      - name: Trigger deploy (main only)
+        # A GITHUB_TOKEN push does not fire Deploy's push trigger; dispatch it.
+        # Never from a test branch: deploy.yml would publish that branch live.
+        if: steps.flip.outputs.flipped != '0' && steps.flip.outputs.flipped != '' && github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref main
+
+      - name: Email new posts to the newsletter (main only)
+        if: steps.flip.outputs.flipped != '0' && steps.flip.outputs.flipped != '' && github.ref_name == 'main'
+        env:
+          FLIPPED_SLUGS: ${{ steps.flip.outputs.slugs }}
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+        run: node .github/scripts/newsletter-send.mjs
+
+      - name: Report back (step summary + #blog-drafts)
+        if: always()
+        env:
+          SLUG: ${{ inputs.slug }}
+          AT: ${{ steps.approve.outputs.publishedAt }}
+          STATE: ${{ steps.result.outputs.state }}
+          BRANCH: ${{ github.ref_name }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_DRAFTS_WEBHOOK_URL }}
+        run: |
+          case "$STATE" in
+            published) TXT=":white_check_mark: Approved and published: $SLUG (live after the deploy, a few minutes)." ;;
+            queued)    TXT=":white_check_mark: Approved: $SLUG. Publishes $AT." ;;
+            held)      TXT=":warning: Approved, but NOT published: $SLUG. Its date ($AT) no longer fits the season model; re-date it first. Run: $RUN" ;;
+            *)         TXT=":x: Approval failed for $SLUG. Run: $RUN" ;;
+          esac
+          if [[ "$BRANCH" != "main" ]]; then
+            TXT="[rehearsal on branch $BRANCH, live site untouched] $TXT"
+            [[ "$STATE" == "published" ]] && TXT="$TXT (deploy skipped)"
+          fi
+          echo "$TXT" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [[ -n "$DISCORD_WEBHOOK_URL" && "$BRANCH" == "main" ]]; then
+            jq -n --arg c "$TXT" '{username:"Captain'"'"'s Cottage", content:$c}'               | curl -s -o /dev/null -X POST "$DISCORD_WEBHOOK_URL" -H "Content-Type: application/json" --data @-
+          fi
