@@ -309,6 +309,7 @@ journal. Distinct from the blog voice in `content/voice-feedback-log.md`.
   doesn't know, a brief "Apologies if..." and invite them to reach out
   if it affects the stay. Plain and specific, no over-explaining
   (confirmed from a sent reply).
+- For a heavier pre-arrival disclosure (a storm or construction delay that may affect the view), Will may offer a phone call to talk it through so expectations match reality, and close with "Thanks so much, and talk soon!" instead of the soft close. This is the rare case where a plain "Will" sign-off appeared; default stays no sign-off (confirmed from a sent reply).
 
 ## Avoid
 
