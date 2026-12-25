@@ -273,6 +273,10 @@ journal. Distinct from the blog voice in `content/voice-feedback-log.md`.
   escalation (see "When NOT to draft" below) for the categories
   listed there, not for a small unconfirmed detail he can reasonably
   speak to (confirmed from a sent reply).
+- When a guest asks for a small item the cottage doesn't have, say so
+  plainly with a light "sorry about that," and a playful aside about
+  the makeshift option is natural ("Just branches in the brush :)")
+  before pointing to where to buy it (confirmed from a sent reply).
 - When something isn't provided but is available nearby, give the
   concrete specifics (where to get it, roughly how far) instead of a
   vague line like "grab some on your way in" — guests want an
