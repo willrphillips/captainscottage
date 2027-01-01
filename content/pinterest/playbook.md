@@ -1,60 +1,71 @@
 # Pinterest playbook
 
-**Retrieved 2026-12-02.** Third full pass (earlier: 2026-08-08, 2026-11-01). The `pin-writer` follows this file over its own defaults; where they disagree, this wins. Read `content/pinterest/decisions.md` alongside it: that file is what we do, this one is what Pinterest does.
+**Retrieved 2027-01-01.** Fourth full pass (earlier: 2026-08-08, 2026-11-01, 2026-12-02). The `pin-writer` follows this file over its own defaults; where they disagree, this wins. Read `content/pinterest/decisions.md` alongside it: that file is what we do, this one is what Pinterest does.
+
+## Read this first
+
+- **A title-overlay pin prints the post title onto the image, and some post titles contain "Hull Creek".** The current `public/pins/crabbers-morning-on-hull-creek-v1.jpg` reads "Crabbing on Hull Creek" in large type (viewed 2027-01-01). That pin is marked posted on 2026-08-21, and `CLAUDE.md` bans the name in headlines and pin titles. The osprey post ("Bird Watching Hull Creek") and the wildlife post ("Wildlife on Hull Creek", no pins yet) have the same problem in `scripts/build-pins.mjs`, which renders `post.title` into v1. Check the live pins, and do not render or post v1 for those three posts until the overlay text can be overridden.
+- **The queue has not moved.** 18 pins are `draft`, none has `approvedAt`, and the latest posted date is 2026-09-22 (101 days ago). Nothing in this file matters until a bank is approved.
 
 ## Sources
 
 | Source | Retrieved | Used for |
 |---|---|---|
-| help.pinterest.com/article/review-pin-specs | 2026-12-02 | Official file, title, description, safe-zone and video specs (re-fetched, unchanged) |
-| posteverywhere.ai/blog/best-time-to-post-on-pinterest | 2026-12-02 | Posting-time study with stated sample and method (vendor) |
-| Web search summary of best-time pages (recurpost.com, socialk.it, outfy.com, eclincher.com, postiz.com, timetopost.co, hootsuite via secondhand) | 2026-12-02 | Showing how timing sources disagree; the per-study figures below are from the search summary, not fetched at source except PostEverywhere |
-| recurpost.com/best-pinterest-scheduler/best-time-to-post-on-pinterest/ | 2026-11-01 (not re-fetched) | Weekday windows from last run |
-| tailwindapp.com/pinterest-marketing/research/2025-benchmark-study-part-three | 2026-11-01 (not re-fetched) | Fresh-pin distribution, timing finding |
-| tailwindapp.com/blog/fresh-pin-definition-2025 | 2026-11-01 (not re-fetched) | What counts as fresh |
-| tailwindapp.com/blog/can-you-schedule-pinterest-posts-natively | 2026-11-01 (not re-fetched) | 30-day, 10-pin native scheduler cap |
-| Search on Pinterest Predicts 2026 / travel planning (business.pinterest.com/en-gb/blog/where-passion-meets-planning-pinterest-travel-bookings, business.pinterest.com/pdf/pinterest-predicts/2026-marketing-playbook/) | 2026-12-02 | Snippets only; pages not fetched. Says travel intent forms months before booking; no lead time in weeks found |
-| pinterest.com/visitvirginia/ | 2026-12-02 | Fetch returned no readable content (again) |
-| Web search "Pinterest Northern Neck Virginia cottage weekend getaway" | 2026-12-02 | Returned zero Pinterest accounts; only Airbnb listings and local blogs |
-| developers.pinterest.com/docs/web-features/rich-pins-overview/ | 2026-08-08 (not re-fetched) | Rich Pins automatic from page metadata |
+| https://help.pinterest.com/en/article/review-pin-specs | 2027-01-01 | Organic pin file, title, description, safe-zone and video specs |
+| https://help.pinterest.com/en/business/article/pinterest-product-specs | 2027-01-01 | Ad specs: 2:3, 1000x1500, title truncation |
+| https://help.pinterest.com/en/business/article/schedule-pins | 2027-01-01 | Scheduler caps |
+| https://create.pinterest.com/fundamentals/ | 2027-01-01 | Pinterest's 45 to 60 day planning advice |
+| https://business.pinterest.com/blog/pinterest-brand-moments-guide-2026/ | 2027-01-01 | "Peaks in June, launch in April" |
+| https://www.euronews.com/2026/12/10/apprenticetrips-detourcore-and-bringing-the-hotel-home-pinterests-2027-travel-trends | 2027-01-01 | Pinterest Predicts 2027 travel themes (press coverage) |
+| https://www.tailwindapp.com/pinterest-marketing/research/2025-benchmark-study-part-three | 2027-01-01 | Fresh-pin distribution (vendor) |
+| https://www.tailwindapp.com/blog/fresh-pin-definition-2025 | 2027-01-01 | What counts as fresh (vendor) |
+| https://www.tailwindapp.com/pinterest/scheduling-and-publishing | 2027-01-01 | Tailwind on posting time (vendor) |
+| https://www.24-7pressrelease.com/press-release/541543/study-of-10807-pinterest-pins-finds-there-is-no-best-time-to-post | 2027-01-01 | URL2Pin timing study (vendor press release) |
+| https://posteverywhere.ai/blog/best-time-to-post-on-pinterest | 2027-01-01 | PostEverywhere timing study (vendor) |
+| https://post-quest.com/blog/best-time-to-post-on-pinterest | 2027-01-01 | Summary of Sprout, Hootsuite, Later timing claims (secondhand) |
+| https://www.pinterest.com/northernneck/, /visitvirginia/, /visitmaryland/, /funinfairfax/, /visitfairfax/, /marylandscoast/, /firstcastcabin/, /NNVHS/ | 2027-01-01 | Accounts (search-index snippets only; direct fetch returns nothing) |
+| https://developers.pinterest.com/docs/web-features/rich-pins-overview/ | 2026-08-08 (not re-fetched) | Rich Pins automatic from page metadata |
 
 ## What changed since last run
 
-1. **Official specs unchanged** (re-fetched 2026-12-02): description 800, title 100, textbox 250, 20 MB web, safe zones top 270 / left 65 / right 195 / bottom 790 px, still no stated ratio.
-2. **Posting times: there is now one vendor study with a disclosed method, and it contradicts last run's evening lean.** PostEverywhere (2,500+ pins, July to October 2026) found 3 to 6 PM poster-local strongest and 6 to 9 PM weakest (7 PM the single worst hour). RecurPost, SocialPilot and Hootsuite lean other ways. The finding is still thin and contradictory, nothing is recommended, but note that our current 20:00 weekday slot sits in the window this one study rates worst. See Posting times.
-3. **Day-90 review date (2026-11-19) has passed.** This run did not see its outcome (nothing in the files read records it). If Pinterest Analytics from that review exists, it outranks everything in the timing section.
-4. **Accounts to follow: still no verified list.** Same tool limit as last run, now a second consecutive gap. See that section.
-5. **Pinterest's own commentary says travel intent forms months ahead of booking**, but gives no figure in weeks (snippets only, not fetched). The 8 to 10 week working rule stays unverified.
-6. The Tailwind "fresh pins drive 90%+ of traffic" claim remains untraced to Tailwind's pages. Unverified.
+1. **Pin lead time now has a first-party source.** Pinterest says plan 45 to 60 days ahead, and its moments guide says a June peak means an April launch. This replaces the unverified 8 to 10 week rule with "about 8 weeks, never under 45 days".
+2. **A second timing study with a stated method (URL2Pin, published 2026-12-23, 10,807 pins) found no best day or hour.** It contradicts PostEverywhere's warning about evenings. Nothing is recommended. Last run's case against the 20:00 slot is now weaker.
+3. **Accounts to follow has named handles for the first time.** They come from search snippets of unknown age, so treat follower counts as approximate.
+4. **Pinterest's ad spec page states 2:3 and 1000x1500, and says only the first 20 to 25 characters of a title show in feeds.** The earlier working figure was 40, from a third-party tool.
+5. **Scheduler cap confirmed on Pinterest's own help page:** 10 scheduled pins, up to 30 days ahead.
+6. **Pinterest Predicts 2027 is out** (2026-12-08). Its travel themes are learning trips, detours and hotel comforts at home. None is about waterfront cottages.
+7. Organic pin specs are unchanged. The day-90 review (due 2026-11-19) still has no recorded Pinterest figures in `content/metrics/`.
 
 ## Format specs, current
 
-| Field | Spec | Source |
+| Field | Spec | Source (retrieved 2027-01-01) |
 |---|---|---|
-| Image ratio / size | 2:3, 1000x1500 recommended by third parties. Pinterest's spec page does not state one. | third-party (2026-11-01) |
-| File | BMP, JPEG, PNG, TIFF, WEBP. Web upload 20 MB max. Our renders run 50 to 190 KB. | help.pinterest.com, 2026-12-02 |
-| Safe zones | Top 270, left 65, right 195, bottom 790 px, as given on the page (same for image and video). | help.pinterest.com, 2026-12-02 |
-| Title | 100 characters max. About the first 40 show in feed (one third-party tool; not on the official page). Front-load the keyword. | help.pinterest.com; third party |
-| Description | 800 characters max. Not shown in the home or search feed. | help.pinterest.com, 2026-12-02 |
-| Textbox | 250 characters max | help.pinterest.com, 2026-12-02 |
-| Video pin | 4 seconds to 5 minutes, H.264 or H.265, 9:16 / 1080x1920 recommended (1:2, 2:3, 3:4, 4:5, 1:1 also allowed); MP4/M4V on web | help.pinterest.com, 2026-12-02 |
-| Scheduler (native) | 10 scheduled pins at a time, up to 30 days out. Sources disagree: one reports 100 total, one reports 14 days. 10 and 30 appear in the most sources. | tailwindapp.com and others, 2026-11-01 |
+| Image ratio / size | 2:3, 1000x1500. Stated on the ads spec page ("taller ratios may be cut off"); the organic spec page states none. | ads spec page |
+| File | BMP, JPEG, PNG, TIFF, WEBP; web upload 20 MB max. The ads page lists PNG or JPEG. Use JPEG. | both spec pages |
+| Safe zones | Top 270, left 65, right 195, bottom 790 px, as given on the page. The canvas size these apply to is not stated. | organic spec page |
+| Title | 100 characters max. Put the search phrase in the **first 20 to 25 characters** (the ads page's truncation figure; organic may differ). | both spec pages |
+| Description | 800 characters max. Not shown in the home or search feed. | organic spec page |
+| Text on image | 250 characters max ("textbox"; carried from 2026-12-02) | organic spec page |
+| Video pin | 4 seconds to 5 minutes, H.264 or H.265, 9:16 / 1080x1920 recommended; MP4 or M4V on web | organic spec page |
+| Scheduler (native) | 10 scheduled at a time, up to 30 days ahead | help schedule-pins |
 
-Open check: that `scripts/build-pins.mjs` keeps text and the cottage name out of the safe-zone margins. Not verified against the script (no Bash tool).
+**Safe zones against our renderer.** The v1 title block in `scripts/build-pins.mjs` sits in roughly the bottom third of a 1000x1500 canvas, inside the 790 px bottom margin as literally written. The figures look sized for a taller full-screen canvas (an inference), and the pin viewed renders legibly. Check one live pin on a phone before changing the layout.
 
 ## Ranking and distribution behavior
 
-- **Fresh pins beat repins, and fresh means a new image.** Tailwind's benchmark (about 1M pins, vendor study, correlation not causation) says maximum distribution comes from a new page with new image, keywords, text and boards. Keeping the URL but shipping a new image and keywords is reported at roughly 64 to 77 percent of that. Basis for distinct variants per post. (2026-11-01, not re-fetched.)
-- **Multiple pins per URL is fine** if the images genuinely differ. The 72-hour spacing figure came from one blog and was never verified. Our 5-day same-URL rule stays (see `decisions.md`).
-- **Slow starts are normal.** About 20 percent of pins show no impressions after one week; Tailwind advises judging over 2 to 3 weeks. Do not retire a variant on week-one numbers.
-- **Keyword placement** (title, board name, description, alt text) is vendor-blog consensus, not Pinterest documentation. Folklore.
-- **Video / Idea pins vs static for outbound clicks: unresolved.** No source found compares them on clicks. Static stays primary.
+- **Fresh pins beat repins, and fresh means a new image.** Tailwind (1M+ pins, 17k+ accounts, vendor, correlation only): new images on a repeated URL kept 64% of original distribution by the 11th to 25th pin; the same image and URL kept 11%. Its fresh-pin definition page puts same URL with new image, keywords and text at about 64 to 77%, and same image with new text at about 11 to 35%.
+- **Multiple pins per URL is fine** if the images differ. Our 5-day same-URL rule stays (see `decisions.md`).
+- **Slow starts are normal.** About 20% of pins show no impressions after a week (Tailwind). URL2Pin reports pins under 30 days old earned about a third to a half of the outbound clicks of older pins. Do not retire a variant in its first month.
+- **Keyword placement** (title, board name, description, alt text): vendor consensus. Tailwind names titles, descriptions and alt text. No weights are published.
+- **Video vs static for outbound clicks: unresolved.** No source found compares them. Static stays primary.
+- **AI labels.** Pinterest labels AI-modified images (https://www.socialmediatoday.com/news/pinterest-adds-labels-ai-generated-content/746792/, search summary, 2027-01-01). Our pins are real photos. Keep it that way.
+- The older claim that fresh pins drive "90%+" of traffic remains untraced. Tailwind's page says "most".
 
 ## Cadence
 
-**Pacing is owned by `pinterest-strategist`, not by this file.** (Did not check for `content/pinterest/pacing.md` this run beyond `decisions.md` referencing it.) What follows is the platform ceiling only.
+**Pacing is owned by `pinterest-strategist`** (`content/pinterest/pacing.md`; its 2026-12-02 version says 2 a week). What follows is platform context only.
 
-Sources cluster at 3 to 5 pins per day for an established account, with 10 a day as the point where it reads as spam. That is what Pinterest tolerates, not what this account can sustain.
+URL2Pin reports reach per pin peaking at 11 to 20 a day. It is not a target for an account with 18 pins in stock.
 
 **The rule that was missing, added 2026-08-14 after getting it wrong:** cadence is an inventory problem before it is a platform problem. Multiply the burn rate by the content runway before setting a rate.
 
@@ -64,80 +75,81 @@ runway (weeks) = unposted pins / max(burn per week - replenishment per week, 0.0
 
 Under 8 weeks of runway means the cadence is too fast, whatever Pinterest allows. The 2026-08-10 schedule set 2 pins per day against 27 pins and a biweekly blog, which is 14 days of inventory and then silence. Silence after a burst costs more than a slower start, because Pinterest rewards consistency. Corrected 2026-08-14 to one pin every two days.
 
-**Inventory is not only blog posts.** Every indexed evergreen page is a pin destination: `/what-to-bring`, `/getaway-guide`, `/area`, `/activities`, `/the-cottage`, `/amenities`, `/photos`, `/faq`. `/what-to-bring` is a packing list, one of the strongest travel formats on Pinterest. Other levers: a fourth and fifth variant where a genuinely different image exists, and new creative on old URLs, which Pinterest counts as fresh.
-
-Sources suggest 3 to 5 distinct designs per post. We do 3, because the photo library is thin: of 80 originals only 2 are portrait, so every pin is a crop and a fourth variant would start repeating.
+**Inventory is not only blog posts.** Indexed evergreen pages are pin destinations too (`/what-to-bring`, `/getaway-guide`, `/area`, `/activities`, `/the-cottage`, `/amenities`, `/photos`, `/faq`). New creative on old URLs counts as fresh. We make 3 variants per post because the photo library is thin (2 portraits in 80 originals).
 
 ## Seasonality
 
-Pinterest is a planning surface, so intent runs **earlier than booking**. Our own booking lead is 38.5 days (`content-calendar.json`), which is when someone books, not when they start looking. Pinterest's business blog says travel intent forms "months earlier" (search snippet, 2026-12-02, page not fetched); no figure in weeks was found.
+Pin planning runs ahead of booking. Our booking lead is 38.5 days (`content/metrics/airbnb-metrics.json`, dated 2026-05-15); that is when people book, not when they start looking.
 
-**Working rule (carried from 2026-08-08, still not re-verified; original source was Pinterest's 2026 brand-moments guide): a seasonally-fit pin goes up 8 to 10 weeks before the experience date.**
+- Pinterest: "plan your content calendar 45 to 60 days in advance" (fundamentals page).
+- Pinterest: "If the moment peaks in June, launch in April", and keep a presence through the planning window (moments guide).
 
-| Trip | Pin from |
-|---|---|
-| Winter quiet, sauna and hot tub | Now (December) through January |
-| Spring shoulder season | Mid-January onward (late January at the latest) |
-| Summer crabbing, swimming, low boil | March onward |
-| Fall weekend, late Sept to Oct | Late July onward |
+**Working rule: pin about 8 weeks before the experience date, never less than 45 days, and earlier is fine.** Applied from 2027-01-01, 45 to 60 days ahead is mid-February to early March.
 
-Today is 2026-12-02: winter pins are at the late edge of the window; spring shoulder-season and early-spring pins are the live lead items. Fall content is out of season.
+| Trip | Pin from | Status today |
+|---|---|---|
+| Winter quiet, sauna, hot tub, winter birding | October to November | Late. Post what exists now, it can still catch February stays and next winter |
+| Spring shoulder season, ospreys returning | January | **Live lead item** |
+| Memorial Day, early summer, cownose rays | February to March | Next |
+| Summer crabbing, swimming, low boil | March to April | Render in February |
+| Fall weekend, rockfish | Late July | Hold |
 
 ## Niche patterns
 
-2026 trend reporting points to wellness getaways, nature stays, weekend itineraries, shoulder-season travel and low-logistics trips, which map onto this property. Pinterest Predicts 2026 travel themes found this run ("darecations", "mystic outlands", misty and ethereal places; snippets only) lean adrenaline or fantasy, so they are mostly not our lane; the misty-water-at-dawn imagery is the one overlap, and it is a guess. Formats that carry travel on Pinterest: destination guides, packing lists, road trip plans, seasonal ideas, area guides, food guides, things-to-do lists.
+Pinterest Predicts 2027 travel themes: "Apprenticetrips" (learning a craft), "DetourCore" (taking the long way; searches for small-town diners up 55%, road-trip activities up 40%) and hotel comforts at home. These are platform-wide. The only plausible fit is DetourCore for a drive-to peninsula of small towns, which is an inference worth one pin variant, not a strategy.
 
-This run again could not retrieve Pinterest search or board pages, so image-composition guidance (interior vs water, overlay or not) is **UNVERIFIED for this niche**. Do not treat earlier generalities as findings.
+Image composition for this overlap (water vs interior, overlay or not) is **UNVERIFIED**. Pinterest search and board pages still cannot be fetched. Our own v1 / v2 / v3 click data is the way to answer it.
 
 ## Accounts to follow
 
-**Gap, stated plainly, second run in a row: a verified list could not be built.** Pinterest profile pages return nothing through the fetch tool (pinterest.com/visitvirginia/ retried 2026-12-02), and a web search for Northern Neck Pinterest accounts surfaced only Airbnb listings and blogs.
+Looked 2027-01-01. **All numbers are from search-engine snippets of unknown and sometimes very old age.** Direct fetches of profiles returned nothing. "High-traffic" cannot be verified: no monthly-view figure was seen for any account, and pins per week, title shape and reuse of old URLs were not visible for any of them. The last column is what was visible that we do not have.
 
-What was seen earlier (search snippets, 2026-11-01, follower counts from a cache described as very old, likely stale):
+| Handle | Followers seen | What it is | What was visible that we do not do |
+|---|---|---|---|
+| @visitvirginia | 8.4k, about 1.1k pins | State tourism | Sections by trip type: Virginia Outdoors, Holidays, Historic Spots, Family Vacations, Road Trips, Foodie Travel |
+| @visitmaryland | 3.9k | State tourism, same Bay | Seasonal boards (e.g. Maryland Halloween) |
+| @funinfairfax | about 3.3k; one travel board of about 475 to 520 pins | DC-area blog covering Virginia getaways, closest to our drive market | One deep Virginia travel board; round-up pins such as "Weekend Getaways From Washington DC" |
+| @visitfairfax | 628 | County tourism | Boards by visitor intent: Play, Eat and Drink, Stay, Events, Nature |
+| @marylandscoast | 466 | Worcester County tourism | A dedicated Birding board and a food board |
+| @firstcastcabin | 169 | Single waterfront cabin rental (East Texas), closest to our property type | Many small boards, including decor and dock-idea boards and a local-area board ("Discover Caddo Lake"); video pins |
+| @northernneck | 88 | Northern Neck Tourism | Town board (Colonial Beach). Worth following as the regional official account |
+| @NNVHS | not seen | Northern Neck historical society | History subjects |
 
-| Handle | What was visible | What it likely does that we do not (inference, not seen) |
-|---|---|---|
-| @visitvirginia (Virginia is for Lovers) | 8.4k followers (stale cache) | Statewide board structure by region and season. Not verified. |
-| @visitvabeach (Visit Virginia Beach) | 10.1k followers (stale cache) | Destination-board tourism model. Not verified. |
-
-Neither is a single waterfront rental or in the Northern Neck. Monthly viewers is not public for any account, so "high-traffic" cannot be verified from outside, and no ranking is offered. **Recommendation, unchanged: a person with a logged-in Pinterest session pulls 5 to 8 handles by searching "Northern Neck Virginia", "Chesapeake Bay cottage" and "weekend getaways from DC", and records board names, pins per week and title shape by hand.** Do not copy their copy or images.
+Only @visitvirginia, @visitmaryland and @funinfairfax look sizeable. Nothing found shows that any of these is active this month. **Will, or anyone logged in to Pinterest, can confirm activity and pins per week.** Do not copy their copy or images.
 
 ## Posting times
 
-**The timing evidence is thin and contradictory. Nothing is recommended.** Re-checked 2026-12-02.
+**The timing evidence is thin and contradictory. Nothing is recommended.** Re-checked 2027-01-01. No first-party Pinterest source gives a best time.
 
-- No first-party Pinterest source gives best-time guidance.
-- **PostEverywhere** (vendor, fetched 2026-12-02; the only source this run with a stated method): 2,500+ pins scheduled through its tool, July to October 2026; impressions at 3+ days vs the account's own median; poster-local time. Best day Monday (about +22%). Best window 3 to 6 PM, with Tuesday 3 to 6 PM largest (+64%, about 60 pins). Weekends: Saturday 11 AM to 2 PM and Sunday noon to 3 PM (about +20%). **Weakest: 6 to 9 PM, with 7 PM the worst hour (about 12% below usual).** It measures a pin's first days only and says the season a pin targets likely matters more than the hour.
-- **RecurPost** (search summary: 2 million pins): 9 AM to 3 PM most consistent, 8 to 10 PM a second wave. Last run's fetched page listed evening windows on every weekday.
-- **SocialPilot** (search summary via socialk.it, about 7 million posts): 8 PM, 4 PM, 9 PM, strongest Monday and Tuesday evenings.
-- **Sprout Social** (search summary): weekday middays.
-- **Outfy** (search summary, 50,000+ users): Sunday to Tuesday best, Thursday and Friday weaker.
-- **Hootsuite** (search summary, 2025): 12 PM Tuesday and Friday. **CoSchedule** (secondhand): Sunday 8 PM, unverified.
-- Count: five or six sources lean afternoon or midday, three lean evening, and they disagree on weekday. Monday and Tuesday come up most often; Thursday and Friday split. The only shared point is "Monday or Tuesday" and even that is not unanimous. Most are scheduling-tool vendors; only PostEverywhere's method was read.
-- Tailwind's benchmark (2026-11-01) reported that posting time did not predict success; consistency and fresh content did (vendor, correlation only).
+- **URL2Pin** (vendor press release, 2026-12-23): 10,807 pins, 378 accounts, measured 30+ days after posting, day comparison on the 85 accounts with enough data. Every weekday landed 98 to 103% of the account's typical pin; morning 100%, afternoon 100%, evening 98%. Observational; first hours not measured.
+- **PostEverywhere** (vendor): 2,500+ pins, July to October 2026, impressions at 3+ days. Afternoon best (3 to 6 PM), 7 PM worst (about 12% below).
+- **Sprout Social** (all networks, via post-quest): Tuesday to Thursday, 10 AM to 1 PM.
+- **Hootsuite** (all networks, via post-quest): 12 PM Tuesday and Friday.
+- **Later** (method undisclosed, via post-quest): 8 to 11 PM Tuesday to Friday; 9 AM to 12 PM weekends.
+- **Tailwind** (vendor): "Timing didn't predict success" (quoted by post-quest); its own page says the best time differs by account.
 
-Whose time zone these windows describe is also unclear for most sources; our audience is US Eastern DC-market, and no source segments by that.
+Count: two sources say timing does not matter much (URL2Pin, Tailwind), three lean midday or afternoon, one leans evening. None segments by US Eastern or by travel.
 
-**Consequence for `decisions.md`:** the 20:00 weekday / 10:00 weekend slot table remains a session's guess. Evidence this run does not support it and one methodical source cuts against the 20:00 weekday slot. This is for Will to decide, not for a script; no replacement slot is recommended. Our own Pinterest Analytics are the real evidence.
+**Consequence for `decisions.md`:** the 20:00 weekday / 10:00 weekend slots remain a session's guess. The larger and longer-window study suggests they cost little. Our own Pinterest Analytics are the evidence that would settle it.
 
 ## What not to do
 
-- Do not post the same image to multiple boards to inflate volume. It is a repin in Pinterest's eyes and it dilutes the fresh-pin advantage.
+- Do not post the same image to several boards to add volume.
 - Do not stack a post's variants on one day.
-- Do not write clever titles. Pin titles are search queries, not headlines.
-- Do not use "Hull Creek" in a title or as a keyword. Locked in `CLAUDE.md`, and independently correct here: nobody searches it.
-- No hashtag stuffing. Pinterest is not Instagram.
+- Do not write clever titles. Pin titles are search queries.
+- Do not use "Hull Creek" in a title, in on-image text, or as a keyword. Locked in `CLAUDE.md`.
+- No hashtag stuffing.
 - Do not judge a pin on its first week.
+- Do not post on the stale `scheduledFor` dates carried by the draft pins; re-slot from approval.
 
 ## Open questions for the next run
 
-1. Video or Idea pins vs static for **outbound clicks**. No source separates clicks from impressions.
-2. A real competitor sweep, which needs a logged-in session (see Accounts to follow). Second consecutive gap.
-3. Whether `scripts/build-pins.mjs` respects the official safe-zone margins.
-4. Whether a Pinterest-official source exists for the 10-pin / 30-day scheduler cap.
-5. Whether board count matters early. Nothing found.
-6. Whether the 2026-11-19 day-90 review produced Analytics data on posting hour; if so it replaces the whole timing section.
-7. A Pinterest-official figure for travel planning lead time in weeks (Pinterest Predicts 2026 report, travel section, not fetched this run).
+1. Did the posted crab and osprey v1 pins carry "Hull Creek" on the image as published? Needs a look at the live account.
+2. Pinterest Analytics for the pins already posted (impressions, saves, outbound clicks). Outranks every outside study here.
+3. Activity, pins per week and title shape for the accounts above (needs a logged-in session).
+4. Video vs static for outbound clicks.
+5. Whether the safe-zone figures apply to a 2:3 organic pin.
+6. Whether the first 20 to 25 character truncation applies to organic pins.
 
 ## Our own operating decisions live elsewhere
 

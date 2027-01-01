@@ -1,128 +1,139 @@
 # Pinterest pacing and runway
 
-**Written 2026-12-02** by `pinterest-strategist` (monthly run). Previous version: 2026-11-01.
+**Written 2027-01-01** by `pinterest-strategist` (monthly run). Previous version: 2026-12-02.
 
 ## 1. The recommendation
 
-**2 pins per week, starting the first Tuesday after Will approves a bank (assumed 2026-12-08). Queue runs dry 2027-01-29 at that rate on the 15 in-season pins; 2027-02-09 if all 18 are posted.**
+**1.25 pins per week (5 every 4 weeks), starting Tuesday 2027-01-05. The queue runs dry 2027-03-30.**
 
-| Scenario | Inventory | Rate | Runway | Dry date (start 2026-12-08) |
+This needs a bank approved **and a future date on each pin** (section 2, "Holding the rate"). Without dates, the queue script would post all 15 in-season pins in about 12 days.
+
+| Scenario | Pins | Rate | Runway | Dry date (start 2027-01-05) |
 |---|---|---|---|---|
-| In-season existing pins | 15 | 2/wk | 7.5 wk | **2027-01-29** |
-| All existing pins | 18 | 2/wk | 9.0 wk | 2027-02-09 |
-| All existing pins | 18 | 3/wk | 6.0 wk | 2027-01-19 |
-| Existing + 21 new (section 5) | 39 | 3/wk | 13.0 wk | 2027-03-09 |
-| Existing + 21 new | 39 | 2/wk | 19.5 wk | 2027-04-20 |
+| **Recommended: in-season existing pins** | 15 | 1.25/wk | 12.0 wk | **2027-03-30** |
+| In-season, faster | 15 | 1.5/wk | 10.0 wk | 2027-03-16 |
+| In-season, last month's rate | 15 | 2/wk | 7.5 wk | 2027-02-27 |
+| All existing, out-of-season included | 18 | 2/wk | 9.0 wk | 2027-03-09 |
+| With 12 new winter and spring pins | 27 | 2/wk | 13.5 wk | 2027-04-10 |
 
-Last month's plan said 3/wk, conditional on the 21 new pins being written. They were not (queue unchanged, section 3), so the condition failed and the rate drops to 2/wk. **Go to 3/wk only once the bank holds at least 24 usable pins** (8 weeks at 3/wk). On the existing queue no rate above 2.25/wk (18 / 8) clears the 8-week floor, and none above 1.5/wk clears 12 weeks.
+The rate drops from 2/wk because the usable bank is 15 pins, which at 2/wk is under the 8-week floor. Last month accepted that shortfall on the expectation of 21 new pins. None were written. 1.25/wk is the rate that reaches 12 weeks. **Go to 2/wk once the in-season bank holds 24 pins.**
 
 ## 2. The arithmetic
 
-Counted from `content/pins/*.json`, `src/content/blog/*.mdx` and `content/content-calendar.json` on 2026-12-02.
+Counted from `content/pins/*.json` and `src/content/blog/*.mdx` frontmatter on 2027-01-01.
 
 | Term | Value | Basis |
 |---|---|---|
-| Posted | 14 pins, 9 URLs | first 2026-08-21, last 2026-09-22 |
-| Rejected | 1 | reedville variant |
-| Unposted pins that exist | **18** | all `status: draft`: activities 3, area 3, getaway-guide 3, northern-neck-in-fall-from-dc 3, northern-neck-vs-outer-banks 3, what-to-bring 3 |
-| Approved (`approvedAt`) among them | **0** | |
-| Out of season now | 3 | `northern-neck-in-fall-from-dc`; playbook rule is post ahead of the season, so hold to late July 2027 |
-| In-season usable | **15** | |
-| Replenishment from new posts | **0 per week** | Will, 2026-08-14: blog slows way down. 5 posts are still `draft: true` (christmas, hot-tub, watermen, reedville-charter, dock-fishing); none is published, so none counted |
+| Posted | 14 pins, 9 URLs | 2026-08-21 to 2026-09-22 |
+| Rejected | 1 | Reedville variant |
+| Unposted | **18** | all `status: draft`: activities, area, getaway-guide, northern-neck-in-fall-from-dc, northern-neck-vs-outer-banks, what-to-bring (3 each) |
+| Approved among the 18 | **0** | no `approvedAt` |
+| Out of season | 3 | `northern-neck-in-fall-from-dc`, hold to late July 2027 |
+| In-season usable | **15** | 5 URLs |
+| Replenishment from new posts | **0 per week** | Will, 2026-08-14: blog slows way down. 5 posts are still `draft: true` and none is counted |
 
 ```
 runway = inventory / max(burn - replenishment, 0.01)
 
-at 4/wk : 18 / 4   = 4.5 wk   under the 8-week floor
-at 3/wk : 18 / 3   = 6.0 wk   under (15 in-season: 5.0 wk)
-at 2/wk : 18 / 2   = 9.0 wk   clears 8 (15 in-season: 7.5 wk, just under)
-at 1.5/wk: 18 / 1.5 = 12.0 wk
-with 39 pins: 39/3 = 13.0 wk; 39/4 = 9.75 wk
+at 2    /wk : 15 / 2    =  7.5 wk   under the 8-week floor
+at 1.5  /wk : 15 / 1.5  = 10.0 wk   clears 8, short of 12
+at 1.25 /wk : 15 / 1.25 = 12.0 wk   recommended
 ```
 
-The 15 in-season case sits 0.5 week under the floor at 2/wk. I accept that, because the account has been silent for 10 weeks and a slower rate than 2/wk starts it from a lower base. The real fix is the 21 new pins, not a lower rate.
+### Against the platform ceilings
 
-### Platform ceilings
+| Ceiling | Limit | At 1.25/wk | Highest rate it allows |
+|---|---|---|---|
+| Same URL spacing | 5 days | closest repeat is 4 weeks | 5 URLs x 7/5 = 7/wk |
+| Live per day | 3 | 1 | 21/wk |
+| Scheduled inside 30 days | 10 | about 5.4 | **10 x 7/30 = 2.33/wk** |
 
-The per-session cap is retired (`decisions.md`, 2026-10-01). Approving is the batched act; each approved pin becomes a Todoist task due at its own posting time. The ceilings below are the only binding limits.
+The tightest ceiling is 2.33/wk, so this plan proposes no step above 2/wk. `decisions.md` (2026-10-01) says the 10-in-30 scheduler limit no longer binds because Will posts by hand from Todoist. This run was briefed that it still binds, and this plan follows the briefing. A rate of 3/wk (about 12.9 per 30 days) would need that question settled with Will. It does not affect the current recommendation.
 
-| Ceiling | Limit | Implied max weekly rate today |
-|---|---|---|
-| Live per day | 3 | 21/wk |
-| Same URL spacing | 5 days | 5 URLs carry in-season unposted pins (6 counting fall): 5 x 7/5 = 7/wk (8.4/wk with fall) |
-| Native scheduler | 10 scheduled in 30 days | does not bind while Will posts from Todoist tasks |
+### Holding the rate
 
-Inventory binds at any rate above 2/wk, far below every platform ceiling. The same-URL spacing becomes the tighter platform limit only below about 5 URLs with stock.
+`scripts/pinterest-todoist-queue.mjs` re-derives any past date from tomorrow, filling up to 3 a day with 5 days between pins to one URL. All 18 draft dates are past. A simulation of those two rules on the 15 in-season pins puts the last one on **day 12**. Approving in small batches does not fix this, because a batch of 5 different URLs lands within 2 days. The script does keep a future date, so the pins need these dates at or before approval:
+
+| URL | v1 | v2 | v3 |
+|---|---|---|---|
+| `northern-neck-vs-outer-banks` | 2027-01-05 | 2027-02-02 | 2027-03-02 |
+| `/area` | 2027-01-09 | 2027-02-06 | 2027-03-06 |
+| `/activities` | 2027-01-12 | 2027-02-09 | 2027-03-09 |
+| `/getaway-guide` | 2027-01-19 | 2027-02-16 | 2027-03-16 |
+| `/what-to-bring` | 2027-01-26 | 2027-02-23 | 2027-03-23 |
+
+If approval slips, move the whole table by the same number of weeks. I did not check whether CAPCOM lets Will edit a pin's date; if it does not, a session has to write the dates. The pin-writer applies them, not this file.
 
 ## 3. What changed since the last run
 
-| Item | 2026-11-01 plan | Observed 2026-12-02 |
+| Item | 2026-12-02 plan | Observed 2027-01-01 |
 |---|---|---|
-| Bank approved | "approve a first bank" | **No.** 0 of 18 have `approvedAt` |
-| Posting | restart from 2026-11-03 | **No pin since 2026-09-22: 71 days of silence** |
-| Inventory | 18, write 21 more | 18. No new pin file exists in `content/pins/` since the last run |
-| Stale dates | re-spread from approval | all 18 `scheduledFor` dates are 2026-10-19 to 2026-11-05, all past. Re-slot, do not post on them |
-| Day-90 review | due 2026-11-19 | passed. `content/metrics/` holds only `airbnb-metrics.json`; no Pinterest figures recorded |
-| Published posts | 12 earlier | 14. `fall-rockfish-northern-neck`, `wildlife-sightings-hull-creek`, `winter-birding-northern-neck` have no pins |
+| Bank approved | approve before 2026-12-08 | **No.** 0 of 18 |
+| Posting | 2/wk from 2026-12-08 | **Nothing since 2026-09-22: 101 days** |
+| New pins | 21, winter window first | None. Still 18 unposted |
+| Day-90 review | overdue | Still overdue (due 2026-11-19). `content/metrics/` holds no Pinterest file |
+| Published posts | 14 | 14. `reedville-charter-fishing-guide` and `northern-neck-watermen-culture` carry past dates but are still drafts |
+| Benchmarks | none verified | First dated observations, section 4 |
 
-**The last recommendation was not followed, and the cause is the same as before:** the account is gated on a human approval that has not happened, not on a rate. The rate is moot until a bank is approved. This is the burst-then-silence shape the file exists to prevent: 14 pins in 33 days, then 71 days of nothing.
+**The last recommendation was not followed.** The blocker is approval, not rate: a lower number posts nothing either until a bank is approved.
 
 ## 4. Benchmarks
 
-**No verified per-account benchmark was obtained again this run.** Searches on 2026-12-02 for Northern Neck rental Pinterest accounts returned only Airbnb listing pages. A fetch of Pinterest's user search (`pinterest.com/search/users/?q=northern neck virginia`) returned only the word "Pinterest", the same gap recorded in `playbook.md`. I am not naming a handle I did not see. Other accounts' per-pin impressions and clicks are not observable at all.
+Looked 2027-01-01, at each account's public feed, `https://www.pinterest.com/<handle>/feed.rss`. It returns at most about 25 recent items with dates.
 
-Material found (searched 2026-12-02), practitioner or vendor, none with a disclosed method:
+| Handle | Type | Dates in the feed | What the dates show |
+|---|---|---|---|
+| @visitvirginia | State tourism | 25 items, 2026-04-23 to 2026-10-05 | 24 items from 04-23 to 06-11 (about 3.4/wk), then one on 10-05 |
+| @funinfairfax | DC-area travel blog | 25 items, 2023-07-24 to 2026-04-13 | Clusters (4 on 2023-09-14), long gaps; newest 2 are off-topic retail items |
+| @visitmaryland | State tourism | 22 items, 2018-04-28 to 2025-09-23 | 21 on one day, then 1 |
+| @marylandscoast | County tourism | 24 items, 2020-12-02 to 2020-12-31 | About 5/wk for a month, nothing newer |
+| @visitfairfax | County tourism | 25 items, 2017-05-24 to 2018-09-18 | Spread out, nothing newer |
+| @firstcastcabin | Single waterfront cabin | 25 items, 2022-04-30 to 2023-02-05 | 14 on one day (2022-05-20), nothing newer after 2023-02 |
+| @northernneck | Regional tourism | 25 items, 2016-03-15 to 2021-03-09 | Small clusters, nothing newer |
 
-| Source | Claim | Class |
-|---|---|---|
-| houfy.com/blog/pinterest-ideas-that-drive-vacation-rental-bookings (Houfy, rental platform) | 2 to 5 quality pins weekly beats a 40-pin dump twice a year (page text as relayed by the search tool; earlier run read 3 to 7/wk on the same page, so treat the number as unsettled) | Vendor rule of thumb |
-| lodgify.com blog (Lodgify, rental software) | A few pins a day beats a large batch then weeks of silence | Vendor, no data |
-| Tailwind 2025 Pinterest benchmark, part 1 (tailwindapp.com; about 17,000 accounts, general brands, not rentals) | Half of engaging pins were created in the past year; advice is a steady trickle | Vendor study, correlation only |
-| Academic paper, iw3c2.org WWW 2017 companion p545 (about 2.6M boards) | Saving comes in sprees separated by long breaks | Not a cadence comparison; not rental-specific |
+**Limits of this reading.** The feed is not a documented measure of posting: it may be incomplete or stale, and it mixes an account's own pins with saves. Pins per URL, board strategy, recycled creative, impressions and clicks were **not observable**.
 
-**Pattern (inference, labelled as such):** the one source aimed at single rentals puts the figure at 2 to 7 per week, and every source agrees steadiness beats bursts. 2/wk sits at the low edge of that range and 3/wk inside it. No source compares sustained against stalled accounts with evidence, so **what sustainable accounts do differently is not answerable from what was observed.** Our own history (section 3) is the only stalled-account case on hand.
+**Pattern (inference):** none of the 7 feeds shows a steady rate running up to today. Several show clusters followed by silence. So there is no sustained comparable account here to copy, and **what sustainable accounts do differently remains unanswered.** These feeds support planning for steadiness only weakly; they do not support any particular number. The 1.25/wk figure rests on our inventory arithmetic.
 
-**Action for Will or a logged-in session, unchanged:** pull 5 to 8 handles by searching "Northern Neck Virginia", "Chesapeake Bay cottage" and "weekend getaways from DC", and record pins per week, pins per URL, board count and visible gaps by hand.
+A web search for Northern Neck and Chesapeake cottage rental accounts, and one for single-property case studies, found nothing usable.
 
 ## 5. Inventory actions
 
-### URLs with no pins (main runway lever)
+### URLs with no pins
 
-| URL | Kind | Pins (3 each) | Season fit for December to March |
+| Order | URL | Pins | Why this order |
 |---|---|---|---|
-| `/amenities` | page | 3 | sauna and hot tub fit winter now |
-| `winter-birding-northern-neck` | post | 3 | fits the live winter window |
-| `/the-cottage` | page | 3 | evergreen |
-| `/photos` | page | 3 | evergreen |
-| `/faq` | page | 3 | evergreen, lower search intent |
-| `fall-rockfish-northern-neck` | post | 3 | hold to next July |
-| `wildlife-sightings-hull-creek` | post | 3 | spring and summer; queue from March |
+| 1 | `/amenities` | 3 | sauna and hot tub, winter now |
+| 2 | `winter-birding-northern-neck` | 3 | live winter window, closing |
+| 3 | `/the-cottage` | 3 | evergreen |
+| 4 | `/photos` | 3 | evergreen |
+| 5 | `wildlife-sightings-hull-creek` | 3 | spring lead starts now; on-image title must not say "Hull Creek" (playbook) |
+| 6 | `/faq` | 3 | lower search intent |
+| 7 | `fall-rockfish-northern-neck` | 3 | hold to late July |
 
-21 pins. Write in that order. Only the first four rows help the winter window, which is 12 pins and lifts the in-season bank from 15 to 27.
+The first four rows are the 12 pins that lift the in-season bank from 15 to 27 and unlock 2/wk.
 
-### Variants and old URLs
+### Old URLs and variants
 
-- **Fourth or fifth variants:** not justified. Only 2 of 80 originals are portrait, so a fourth is a repeat crop. Revisit when new portrait photography exists.
-- **New creative for old URLs:** 9 URLs carry posted pins, and the first are now 14 weeks old. Best candidates are `weekend-getaways-from-washington-dc` and `northern-neck-long-weekend-from-dc`: new image, new title, same URL. One such cycle per month is a supply line independent of the blog.
-- **Draft posts:** not counted. If published, each adds 3 pins, so Will publishing the five drafts would add up to 15.
+- **Unused variant slots:** the 9 posted URLs have had 14 pins posted. Filling each to 3 allows up to 13 more (9 x 3 = 27, less 14), where a genuinely different image exists. Start with URLs that have only one: sauna, slow weekend, Irvington, Reedville, ospreys (the osprey title also needs the "Hull Creek" override).
+- **Fourth or fifth variants:** not justified with only 2 portraits in 80 originals.
+- **New creative on old URLs:** after the slots above, one refresh cycle per month, weekend-getaways first.
+- **Draft posts:** 3 pins each if published, up to 15. Not counted.
 
 ## 6. Triggers to revisit
 
 | Change | Trigger |
 |---|---|
-| Speed up to 3/wk | Approved-and-unposted in-season bank of 24 or more, replenishment counted at 0 |
-| Speed up to 4/wk | Bank of 32 or more, and outbound clicks growing month on month |
-| Slow to 1.5/wk | In-season bank under 12 with nothing in production |
-| Pause and re-ask Will | Bank under 6 (3 weeks at 2/wk) |
-| Same-URL spacing binds | Fewer than 5 URLs carry unposted pins |
-| Day-90 review | Overdue since 2026-11-19. Needs Pinterest Analytics figures in `content/metrics/pinterest-metrics.json` |
-
-The immediate dependency is not a rate. It is **approving a bank**: 18 drafts, 0 approved, silent for 71 days.
+| Speed up to 2/wk | 24 or more in-season unposted pins exist and are approved (12 weeks at 2/wk) |
+| Above 2/wk | Bank of 36 or more **and** Will settles the 10-in-30 question |
+| Slow to 1/wk | In-season bank under 10 with nothing in production |
+| Pause and re-ask Will | Bank under 5 (4 weeks at 1.25/wk) |
+| Next inventory check | 2027-02-01: if still 15 or fewer written, the 03-30 dry date stands |
 
 ## 7. Open items for a session with Will
 
-1. Approve a bank in CAPCOM so Todoist tasks exist; the queue script re-slots from approval date, so the stale `scheduledFor` values should not be used.
-2. Commission the 12 winter-window pins in section 5, then the other 9.
-3. `decisions.md` still states 4/wk and a 36-pin inventory. The arithmetic argues for 2/wk and 18. Only a session with Will can amend that file.
-4. `pinterest-queue.yml` approved-pin floor of 12 is three weeks at 4/wk; at 2/wk, three weeks is 6.
-5. Record Pinterest Analytics figures so the overdue day-90 review can run.
+1. Approve a bank, with the section 2 dates on the pins.
+2. Commission the 12 pins in section 5, rows 1 to 4.
+3. `decisions.md` still describes 4/wk and 36 pins. The arithmetic now says 1.25/wk and 15.
+4. `pinterest-queue.yml` keeps an approved floor of 12, set at 4/wk. At 1.25/wk, 12 pins is about 10 weeks.
+5. Record Pinterest Analytics figures so the day-90 review can run.

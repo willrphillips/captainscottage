@@ -1,10 +1,11 @@
 {
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2027-01-01",
   "note": "Keyword bank for Pinterest. `variants` are what the pin-writer A/B tests: one pin per variant, each with its own utm_content, so outbound clicks tell us which phrasing wins. Status moves untested -> testing -> winner|retired. Never delete a retired term; move it to `retired` so we do not re-test a settled question. Board names must match the live Pinterest boards exactly.",
   "rules": [
     "Never use 'Hull Creek' as a keyword or in a pin title. Locked in CLAUDE.md, and nobody searches it.",
     "Lead with recognizable geography: Virginia's Northern Neck, Chesapeake Bay, or the DC drive market.",
-    "Titles are search queries, not headlines. First ~40 characters carry the load."
+    "Titles are search queries, not headlines. Put the search phrase in the first 20 to 25 characters (help.pinterest.com/en/business/article/pinterest-product-specs, retrieved 2027-01-01).",
+    "On-image text follows the same location rule as titles. v1 renders the post title, so check it before posting."
   ],
   "boards": [
     {
@@ -162,8 +163,118 @@
       "rationale": "Food guides travel well on Pinterest and this is the only food post we have. Variant 3 is a single-recipe hook and may outperform the roundups.",
       "board": "Slow Weekends and Cabin Trips",
       "status": "untested"
+    },
+    "winter-birding-northern-neck": {
+      "primary": "winter birding Virginia",
+      "variants": [
+        "Winter Birding in Virginia: Tundra Swans and Bald Eagles",
+        "Bald Eagle Watching on Virginia's Northern Neck",
+        "Winter Weekend Trip from DC for Bird Watchers"
+      ],
+      "rationale": "Species search, place search and drive-market intent. Live winter window.",
+      "board": "Chesapeake Bay Travel",
+      "status": "untested"
+    },
+    "wildlife-sightings-hull-creek": {
+      "primary": "Chesapeake Bay wildlife",
+      "variants": [
+        "Chesapeake Bay Wildlife: What You See from a Dock",
+        "Cownose Rays in Virginia: When They Arrive",
+        "Wildlife Watching Weekend on Virginia's Northern Neck"
+      ],
+      "rationale": "Queue from February or March. Title overlay would print Hull Creek: do not use v1 as rendered.",
+      "board": "Chesapeake Bay Travel",
+      "status": "untested"
+    },
+    "fall-rockfish-northern-neck": {
+      "primary": "fall rockfish fishing Virginia",
+      "variants": [
+        "Fall Rockfish Fishing in Virginia: Dock and Charter",
+        "Rockfish Charters from Reedville, Virginia",
+        "Fall Fishing Weekend on the Chesapeake Bay"
+      ],
+      "rationale": "Out of season. Hold to late July 2027 and re-check season dates and license wording first.",
+      "board": "Chesapeake Bay Travel",
+      "status": "untested"
+    },
+    "northern-neck-vs-outer-banks": {
+      "primary": "Outer Banks alternative",
+      "variants": [
+        "Northern Neck vs Outer Banks: Which Shore Fits Your Weekend?",
+        "Outer Banks Alternative from DC: A Shorter Waterfront Drive",
+        "Quiet Chesapeake Weekend Without the Beach Crowds"
+      ],
+      "rationale": "Comparison shopping. Matches the three draft pins already queued.",
+      "board": "Weekend Getaways from Washington DC",
+      "status": "untested"
+    },
+    "northern-neck-in-fall-from-dc": {
+      "primary": "fall weekend trip from DC",
+      "variants": [
+        "Fall Weekend Trip from DC: Virginia's Northern Neck in September",
+        "Chesapeake Bay Fall Getaway: Why September Beats Summer",
+        "Virginia Waterfront Fall Weekend: Northern Neck Ospreys and Crabs"
+      ],
+      "rationale": "Matches the draft pins already queued. Hold to late July 2027.",
+      "board": "Weekend Getaways from Washington DC",
+      "status": "untested"
+    },
+    "what-to-bring": {
+      "primary": "weekend getaway packing list",
+      "variants": [
+        "What to Pack for a Weekend Getaway on Virginia's Northern Neck",
+        "Packing List for a Chesapeake Bay Cottage Stay in Virginia",
+        "What to Bring to a Waterfront Cottage with a Sauna and Hot Tub"
+      ],
+      "rationale": "Evergreen page. Matches the draft pins; variant 1 buries the packing-list phrase, so test it against a 'Weekend Packing List' opening later.",
+      "board": "Weekend Getaways from Washington DC",
+      "status": "untested"
+    },
+    "getaway-guide": {
+      "primary": "Northern Neck getaway guide",
+      "variants": [
+        "Northern Neck Virginia Getaway Guide: Where to Stay and What to Do",
+        "Plan a Weekend Trip from DC to Virginia's Northern Neck",
+        "Chesapeake Bay Vacation Planning: Seasons, Towns, Activities"
+      ],
+      "rationale": "Evergreen page. Matches the draft pins.",
+      "board": "Virginia's Northern Neck",
+      "status": "untested"
+    },
+    "area": {
+      "primary": "things to do Northern Neck Virginia",
+      "variants": [
+        "Things to Do on Virginia's Northern Neck: A Local Guide",
+        "Day Trips from Washington DC: Virginia's Northern Neck Towns",
+        "Virginia Waterfront Towns on the Chesapeake: Northern Neck Guide"
+      ],
+      "rationale": "Evergreen page. Matches the draft pins. Variant 2 is the natural place for a small-town detour angle (Pinterest Predicts 2027, inference).",
+      "board": "Virginia's Northern Neck",
+      "status": "untested"
+    },
+    "activities": {
+      "primary": "things to do on the Chesapeake Bay",
+      "variants": [
+        "Things to Do on the Chesapeake Bay: Crabbing, Kayaks, Sauna",
+        "Birding on Virginia's Northern Neck: Ospreys, Herons, Eagles",
+        "Cabin Weekend Activities: Kayaks, Crab Pot, Sauna and Fire Pit"
+      ],
+      "rationale": "Evergreen page. Matches the draft pins.",
+      "board": "Chesapeake Bay Travel",
+      "status": "untested"
+    },
+    "amenities": {
+      "primary": "cottage with hot tub and sauna Virginia",
+      "variants": [
+        "Cottage with Hot Tub and Sauna in Virginia",
+        "Waterfront Rental with a Private Dock and Cedar Sauna",
+        "Winter Weekend with a Hot Tub near Washington DC"
+      ],
+      "rationale": "Stay-shopping intent, fits winter. No pins yet.",
+      "board": "Waterfront Cottage Stays",
+      "status": "untested"
     }
   },
   "retired": [],
-  "reviewNote": "2026-12-02: re-read, no term changed; keyword-volume tools and Pinterest search still unreachable, so board sourceNotes remain reasoning. Seasonal note: winter (sauna, hot tub, slow weekend) and spring shoulder-season variants are the live lead items now; crabbing and fall-rockfish terms are out of season until March onward. Prior note follows. 2026-11-01: re-read, no term changed. No outbound-click data exists yet in content/metrics/, so every status stays untested. Pinterest keyword-volume tools were not reachable, so the board sourceNotes remain reasoning rather than measured volume."
+  "reviewNote": "2027-01-01: added entries for posts and pages that had none; no existing term changed or retired. No outbound-click data in content/metrics/, so every status stays untested. Keyword volume tools and Pinterest search are unreachable, so terms are reasoning, not measured volume. Live lead items now: spring shoulder season; winter terms are late but postable. Prior notes: 2026-12-02 and 2026-11-01, re-read, no term changed."
 }
